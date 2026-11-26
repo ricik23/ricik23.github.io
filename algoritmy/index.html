@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Srozumitelný průvodce algoritmy, jejich vlastnostmi a vývojovými diagramy. Zkuste si krátký test.">
+  <title>Algoritmy — jasný postup krok za krokem</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172338;
+      --muted: #59677b;
+      --paper: #f7f7f2;
+      --white: #fff;
+      --navy: #101a2b;
+      --navy-soft: #1a2940;
+      --lime: #d7f36a;
+      --coral: #ff806d;
+      --line: #e3e7e8;
+      --mint: #e9f4e9;
+      --lavender: #eeebf7;
+      --shadow: 0 18px 48px rgb(23 35 56 / 8%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible + span {
+      outline: 3px solid #3777d5;
+      outline-offset: 4px;
+    }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      right: 0;
+      left: 0;
+      color: #fff;
+    }
+
+    .topbar-inner {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgb(255 255 255 / 15%);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: .96rem;
+      font-weight: 750;
+      letter-spacing: -.025em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--lime);
+      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    nav { display: flex; align-items: center; gap: 26px; }
+    nav a { color: #d4dbea; font-size: .88rem; text-decoration: none; }
+    nav a:hover { color: var(--lime); }
+
+    .hero {
+      overflow: hidden;
+      position: relative;
+      padding: 145px 0 100px;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -180px;
+      right: -125px;
+      width: 570px;
+      height: 570px;
+      border: 1px solid rgb(215 243 106 / 12%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 60px rgb(215 243 106 / 3%), 0 0 0 120px rgb(215 243 106 / 2%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .eyebrow {
+      margin: 0 0 17px;
+      color: var(--lime);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 21px;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.03;
+      letter-spacing: -.065em;
+    }
+
+    h1 span { color: var(--lime); }
+
+    .hero-copy {
+      max-width: 530px;
+      margin-bottom: 30px;
+      color: #c3ccda;
+      font-size: 1.08rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--lime);
+      color: var(--navy);
+      font: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); background: #e3ff7b; }
+
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-left: 15px;
+      color: #c3ccda;
+      font-size: .88rem;
+    }
+
+    .hero-note::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+      content: "";
+    }
+
+    .flow-card {
+      position: relative;
+      padding: 22px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 18px;
+      background: rgb(255 255 255 / 5%);
+      box-shadow: 0 28px 80px rgb(0 0 0 / 18%);
+    }
+
+    .flow-card-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      color: #c3ccda;
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .flow-svg { display: block; width: 100%; height: auto; }
+    .flow-svg text { font-family: inherit; }
+
+    .section { padding: 92px 0; }
+    .section-white { background: var(--white); }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: end;
+      gap: 40px;
+      margin-bottom: 38px;
+    }
+
+    .section-kicker {
+      margin-bottom: 9px;
+      color: #64734b;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+    }
+
+    .section-intro { max-width: 600px; margin: 0; color: var(--muted); }
+
+    .definition {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 20px;
+      padding: 27px 30px;
+      border: 1px solid #e7ebd8;
+      border-radius: 14px;
+      background: #f3f6e8;
+    }
+
+    .definition-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--lime);
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .definition h3 { margin-bottom: 5px; font-size: 1.05rem; }
+    .definition p { margin-bottom: 0; color: #465345; }
+
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .property {
+      min-height: 180px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .property-number {
+      display: inline-grid;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 15px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--mint);
+      color: #37583c;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .property h3 { margin-bottom: 7px; font-size: 1rem; }
+    .property p { margin-bottom: 0; color: var(--muted); font-size: .91rem; }
+
+    .methods {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .method {
+      min-height: 185px;
+      padding: 20px 17px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--white);
+    }
+
+    .method-shape {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 17px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--lavender);
+      font-size: 1.15rem;
+    }
+
+    .method h3 { margin-bottom: 5px; font-size: .96rem; }
+    .method p { margin-bottom: 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+
+    .diagram-layout {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .symbol-list {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .symbol-row {
+      display: grid;
+      grid-template-columns: 66px 150px 1fr;
+      align-items: center;
+      gap: 14px;
+      min-height: 73px;
+      padding: 12px 19px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .symbol-row:last-child { border-bottom: 0; }
+    .symbol-row strong { font-size: .92rem; }
+    .symbol-row p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    .symbol {
+      display: grid;
+      width: 43px;
+      height: 35px;
+      place-items: center;
+      justify-self: center;
+      border: 2px solid #3b536d;
+      color: #3b536d;
+      font-size: .65rem;
+      font-weight: 800;
+    }
+
+    .symbol-terminal { width: 45px; border-radius: 50%; }
+    .symbol-input { transform: skew(-18deg); }
+    .symbol-process { border-radius: 3px; }
+    .symbol-decision { width: 31px; height: 31px; transform: rotate(45deg); }
+    .symbol-decision span { transform: rotate(-45deg); }
+    .symbol-prepare { width: 35px; clip-path: polygon(18% 0,82% 0,100% 50%,82% 100%,18% 100%,0 50%); }
+
+    .note-card {
+      padding: 26px;
+      border-radius: 14px;
+      background: var(--navy);
+      color: white;
+    }
+
+    .note-card .section-kicker { color: var(--lime); }
+    .note-card h3 { margin-bottom: 10px; font-size: 1.25rem; }
+    .note-card p { margin-bottom: 0; color: #c3ccda; font-size: .93rem; }
+    .note-code { color: var(--lime); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    .quiz-section {
+      background: #f0f2ec;
+    }
+
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: .62fr 1.38fr;
+      gap: 42px;
+      align-items: start;
+    }
+
+    .quiz-intro { position: sticky; top: 24px; }
+    .quiz-intro p { margin: 17px 0 0; color: var(--muted); }
+    .quiz-meta { margin-top: 22px; color: #536147; font-size: .86rem; font-weight: 700; }
+
+    .quiz-form {
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .question {
+      margin: 0;
+      padding: 0 0 22px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .question + .question { padding-top: 22px; }
+    .question legend { width: 100%; margin-bottom: 13px; font-size: .98rem; font-weight: 750; }
+    .question legend span { margin-right: 7px; color: #73824d; }
+
+    .answer {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 8px 0;
+      color: #49566a;
+      font-size: .91rem;
+      cursor: pointer;
+    }
+
+    .answer input { flex: 0 0 auto; margin: 5px 0 0; accent-color: #506532; }
+    .quiz-actions { display: flex; align-items: center; gap: 16px; margin-top: 23px; }
+    .quiz-result { min-height: 1.5em; margin: 18px 0 0; font-weight: 750; }
+    .quiz-result[data-state="success"] { color: #2a6536; }
+    .quiz-result[data-state="error"] { color: #9c3d31; }
+    .quiz-result[data-state="neutral"] { color: var(--muted); }
+    .no-script { padding: 12px; border-radius: 8px; background: #fff1d2; }
+
+    footer { padding: 27px 0; background: var(--navy); color: #c3ccda; font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
+    footer a { color: var(--lime); text-underline-offset: 3px; }
+
+    @media (max-width: 850px) {
+      .hero-grid, .section-heading, .diagram-layout, .quiz-shell { grid-template-columns: 1fr; }
+      .hero-grid { gap: 36px; }
+      .hero { padding-top: 126px; }
+      .section-heading { align-items: start; gap: 14px; }
+      .properties { grid-template-columns: repeat(2, 1fr); }
+      .methods { grid-template-columns: repeat(3, 1fr); }
+      .quiz-intro { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .topbar-inner { min-height: 68px; }
+      nav { gap: 13px; }
+      nav a { font-size: .78rem; }
+      nav a:first-child { display: none; }
+      .hero { padding: 113px 0 68px; }
+      h1 { font-size: 3.15rem; }
+      .hero-note { display: flex; margin: 15px 0 0; }
+      .flow-card { padding: 14px; }
+      .section { padding: 66px 0; }
+      .properties, .methods { grid-template-columns: 1fr 1fr; }
+      .property { min-height: 0; padding: 18px; }
+      .method { min-height: 0; padding: 17px 14px; }
+      .symbol-row { grid-template-columns: 47px 1fr; gap: 8px 12px; padding: 13px; }
+      .symbol-row p { grid-column: 2; }
+      .quiz-form { padding: 19px; }
+      .quiz-actions { align-items: flex-start; flex-direction: column; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Přejít na obsah</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#uvod" aria-label="Algoritmy — úvod">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Algoritmy</span>
+      </a>
+      <nav aria-label="Hlavní navigace">
+        <a href="#zaklady">Základy</a>
+        <a href="#diagramy">Diagramy</a>
+        <a href="#test">Mini test</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="uvod">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Mysli v krocích</p>
+          <h1>Nejdřív plán.<br>Potom <span>program.</span></h1>
+          <p class="hero-copy">Algoritmus je srozumitelný návod, jak dojít od zadání k výsledku. Poznej jeho základní pravidla a nauč se číst vývojové diagramy.</p>
+          <a class="button" href="#zaklady">Pustit se do toho <span aria-hidden="true">&nbsp;↓</span></a>
+          <span class="hero-note">Krátký průvodce i test na závěr</span>
+        </div>
+        <div class="flow-card">
+          <div class="flow-card-label"><span>Jednoduchý algoritmus</span><span>01 / 03</span></div>
+          <svg class="flow-svg" viewBox="0 0 470 320" role="img" aria-labelledby="flow-title flow-desc">
+            <title id="flow-title">Vývojový diagram pro kontrolu kladného čísla</title>
+            <desc id="flow-desc">Začátek, načtení čísla, rozhodnutí, zda je číslo větší než nula, výpis výsledku a konec.</desc>
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L7,3 z" fill="#9ba9bd"></path>
+              </marker>
+            </defs>
+            <g fill="none" stroke="#9ba9bd" stroke-width="2" marker-end="url(#arrow)">
+              <path d="M235 48v20"></path>
+              <path d="M235 108v20"></path>
+              <path d="M235 188v25h-105v20"></path>
+              <path d="M235 188v25h105v20"></path>
+              <path d="M130 281v18h105"></path>
+              <path d="M340 281v18H235"></path>
+              <path d="M235 299v0"></path>
+            </g>
+            <g font-size="12" font-weight="700" text-anchor="middle">
+              <rect x="181" y="12" width="108" height="36" rx="18" fill="#d7f36a"></rect>
+              <text x="235" y="35" fill="#101a2b">START</text>
+              <path d="M187 68h96l-12 40h-96z" fill="#b9c9e6"></path>
+              <text x="230" y="93" fill="#101a2b">Načti číslo</text>
+              <path d="M235 128l57 30-57 30-57-30z" fill="#ff806d"></path>
+              <text x="235" y="162" fill="#101a2b">číslo &gt; 0?</text>
+              <text x="151" y="207" fill="#d7f36a">ANO</text>
+              <text x="320" y="207" fill="#ffb5a9">NE</text>
+              <rect x="75" y="233" width="110" height="48" rx="5" fill="#b9c9e6"></rect>
+              <text x="130" y="262" fill="#101a2b">Kladné</text>
+              <rect x="285" y="233" width="110" height="48" rx="5" fill="#b9c9e6"></rect>
+              <text x="340" y="262" fill="#101a2b">Není kladné</text>
+              <rect x="181" y="287" width="108" height="26" rx="13" fill="#d7f36a"></rect>
+              <text x="235" y="305" fill="#101a2b">KONEC</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="zaklady">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">01 / Základy</p>
+            <h2>Co je algoritmus?</h2>
+          </div>
+          <p class="section-intro">Ještě než začneme psát kód, potřebujeme vědět, co má program dělat. Algoritmus popisuje přesný postup řešení — krok za krokem, od vstupu až k výsledku.</p>
+        </div>
+        <div class="definition">
+          <span class="definition-icon" aria-hidden="true">→</span>
+          <div>
+            <h3>Přesný postup, který vede k cíli</h3>
+            <p>Počítač udělá pouze to, co mu přikážeme. Dobrý návod proto předvídá možné situace a nenechává žádný krok na domýšlení.</p>
+          </div>
+        </div>
+        <div class="properties" aria-label="Šest vlastností správného algoritmu">
+          <article class="property">
+            <span class="property-number">01</span>
+            <h3>Konečnost</h3>
+            <p>Algoritmus má začátek i konec a skončí po konečném počtu kroků.</p>
+          </article>
+          <article class="property">
+            <span class="property-number">02</span>
+            <h3>Věcná správnost</h3>
+            <p>Používá správný postup a vzorce, aby došel ke správnému výsledku.</p>
+          </article>
+          <article class="property">
+            <span class="property-number">03</span>
+            <h3>Jednoznačnost</h3>
+            <p>Každý krok je jasný. Jsou popsané všechny větve i podmínky řešitelnosti.</p>
+          </article>
+          <article class="property">
+            <span class="property-number">04</span>
+            <h3>Obecnost</h3>
+            <p>Řeší celou skupinu úloh, nejen jeden předem vybraný příklad.</p>
+          </article>
+          <article class="property">
+            <span class="property-number">05</span>
+            <h3>Opakovatelnost</h3>
+            <p>Stejné vstupy za stejných podmínek vedou ke stejnému výsledku.</p>
+          </article>
+          <article class="property">
+            <span class="property-number">06</span>
+            <h3>Srozumitelnost</h3>
+            <p>Postup se dá snadno číst, vysvětlit a později upravit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">02 / Zápis</p>
+            <h2>Jeden postup,<br>různé podoby</h2>
+          </div>
+          <p class="section-intro">Algoritmus můžeme popsat různými způsoby. Záleží na tom, komu je určený a jak složitý problém řešíme.</p>
+        </div>
+        <div class="methods">
+          <article class="method">
+            <span class="method-shape" aria-hidden="true">Aa</span>
+            <h3>Slovní popis</h3>
+            <p>Snadný pro každého, ale hůř se v něm hlídá přesnost.</p>
+          </article>
+          <article class="method">
+            <span class="method-shape" aria-hidden="true">∑</span>
+            <h3>Matematický zápis</h3>
+            <p>Stručný a přesný pro výpočty; nemusí popsat všechny okrajové stavy.</p>
+          </article>
+          <article class="method">
+            <span class="method-shape" aria-hidden="true">☷</span>
+            <h3>Rozhodovací tabulky</h3>
+            <p>Přehledně porovnají kombinace vstupů a jejich výsledky.</p>
+          </article>
+          <article class="method">
+            <span class="method-shape" aria-hidden="true">◇</span>
+            <h3>Vývojové diagramy</h3>
+            <p>Ukážou posloupnost kroků a větvení pomocí značek a šipek.</p>
+          </article>
+          <article class="method">
+            <span class="method-shape" aria-hidden="true">&lt;/&gt;</span>
+            <h3>Program</h3>
+            <p>Algoritmus zapsaný v jazyce, který lze spustit na počítači.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="diagramy">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">03 / Vývojové diagramy</p>
+            <h2>Čti značky.<br>Sleduj šipky.</h2>
+          </div>
+          <p class="section-intro">Diagram se obvykle čte shora dolů a zleva doprava. Tvar bloku prozradí, jestli právě zadáváme data, počítáme, nebo se rozhodujeme.</p>
+        </div>
+        <div class="diagram-layout">
+          <div class="symbol-list" aria-label="Základní značky vývojových diagramů">
+            <div class="symbol-row">
+              <span class="symbol symbol-terminal" aria-hidden="true"></span>
+              <strong>Začátek / konec</strong>
+              <p>Ovál označuje hranici algoritmu.</p>
+            </div>
+            <div class="symbol-row">
+              <span class="symbol symbol-input" aria-hidden="true"></span>
+              <strong>Vstup / výstup</strong>
+              <p>Kosodélník: například „Čti“ nebo „Zobraz“.</p>
+            </div>
+            <div class="symbol-row">
+              <span class="symbol symbol-process" aria-hidden="true"></span>
+              <strong>Zpracování</strong>
+              <p>Obdélník pro výpočty a změny hodnot.</p>
+            </div>
+            <div class="symbol-row">
+              <span class="symbol symbol-decision" aria-hidden="true"><span></span></span>
+              <strong>Rozhodnutí</strong>
+              <p>Kosočtverec rozděluje postup na dvě větve.</p>
+            </div>
+            <div class="symbol-row">
+              <span class="symbol symbol-prepare" aria-hidden="true"></span>
+              <strong>Příprava</strong>
+              <p>Šestiúhelník se používá při cyklu s daným počtem opakování.</p>
+            </div>
+          </div>
+          <aside class="note-card">
+            <p class="section-kicker">Pozor na podmínky</p>
+            <h3>Ošetři, co se může pokazit</h3>
+            <p>Před výpočtem ověř, že jmenovatel není nula. U odmocniny v oboru reálných čísel zkontroluj, že výraz pod ní není záporný.<br><br>Například zlomek zapiš se závorkami: <span class="note-code">X := (A+B) / (C+D)</span>.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="test">
+      <div class="wrap quiz-shell">
+        <div class="quiz-intro">
+          <p class="section-kicker">04 / Ověř si to</p>
+          <h2>Mini test</h2>
+          <p>Pět otázek na základní pojmy. Vyber vždy jednu odpověď a hned zjistíš, jak se ti dařilo.</p>
+          <p class="quiz-meta">5 otázek · bez časového limitu</p>
+        </div>
+        <form class="quiz-form" id="quiz-form">
+          <fieldset class="question">
+            <legend><span>01</span>Co nejlépe vystihuje algoritmus?</legend>
+            <label class="answer"><input type="radio" name="q1" value="a"><span>Programovací jazyk pro tvorbu webu.</span></label>
+            <label class="answer"><input type="radio" name="q1" value="b"><span>Přesný postup, který vede k řešení úlohy.</span></label>
+            <label class="answer"><input type="radio" name="q1" value="c"><span>Počítač, který automaticky řeší úlohy.</span></label>
+          </fieldset>
+          <fieldset class="question">
+            <legend><span>02</span>Jaká vlastnost zajišťuje, že postup po konečném počtu kroků skončí?</legend>
+            <label class="answer"><input type="radio" name="q2" value="a"><span>Obecnost</span></label>
+            <label class="answer"><input type="radio" name="q2" value="b"><span>Srozumitelnost</span></label>
+            <label class="answer"><input type="radio" name="q2" value="c"><span>Konečnost</span></label>
+          </fieldset>
+          <fieldset class="question">
+            <legend><span>03</span>Jak zapíšeme zlomek (A+B) / (C+D), aby zůstalo jasné pořadí výpočtu?</legend>
+            <label class="answer"><input type="radio" name="q3" value="a"><span>X := A+B / C+D</span></label>
+            <label class="answer"><input type="radio" name="q3" value="b"><span>X := (A+B) / (C+D)</span></label>
+            <label class="answer"><input type="radio" name="q3" value="c"><span>X := A+B / (C+D)</span></label>
+          </fieldset>
+          <fieldset class="question">
+            <legend><span>04</span>Který tvar má rozhodovací blok ve vývojovém diagramu?</legend>
+            <label class="answer"><input type="radio" name="q4" value="a"><span>Kosočtverec</span></label>
+            <label class="answer"><input type="radio" name="q4" value="b"><span>Ovál</span></label>
+            <label class="answer"><input type="radio" name="q4" value="c"><span>Obdélník</span></label>
+          </fieldset>
+          <fieldset class="question">
+            <legend><span>05</span>Co je potřeba ověřit před dělením?</legend>
+            <label class="answer"><input type="radio" name="q5" value="a"><span>Že čitatel je vždy kladný.</span></label>
+            <label class="answer"><input type="radio" name="q5" value="b"><span>Že výsledek je celé číslo.</span></label>
+            <label class="answer"><input type="radio" name="q5" value="c"><span>Že jmenovatel není nula.</span></label>
+          </fieldset>
+          <div class="quiz-actions">
+            <button class="button" type="submit">Vyhodnotit test</button>
+            <button class="button" id="reset-quiz" type="reset">Začít znovu</button>
+          </div>
+          <p class="quiz-result" id="quiz-result" aria-live="polite" role="status"></p>
+          <noscript><p class="no-script">Pro vyhodnocení testu je potřeba povolit JavaScript.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Uč se přemýšlet krok za krokem.</span>
+      <span>Výukový materiál · <a href="citace.md">Zdroje a citace</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.querySelector("#quiz-form");
+    const result = document.querySelector("#quiz-result");
+    const answers = { q1: "b", q2: "c", q3: "b", q4: "a", q5: "c" };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const unanswered = Object.keys(answers).filter((question) => !data.has(question));
+
+      if (unanswered.length > 0) {
+        result.dataset.state = "error";
+        result.textContent = `Ještě vyber odpověď u ${unanswered.length} ${unanswered.length === 1 ? "otázky" : "otázek"}.`;
+        form.querySelector(`[name="${unanswered[0]}"]`).focus();
+        return;
+      }
+
+      const score = Object.entries(answers).reduce(
+        (total, [question, answer]) => total + (data.get(question) === answer ? 1 : 0),
+        0
+      );
+      result.dataset.state = score === 5 ? "success" : "neutral";
+      result.textContent = `Máš ${score} z 5 správně. ${
+        score === 5 ? "Skvělá práce!" : score >= 3 ? "Dobrá práce — zkus si projít odpovědi a případně test zopakovat." : "Nevadí — projdi si znovu základy a zkus to ještě jednou."
+      }`;
+    });
+
+    form.addEventListener("reset", () => {
+      result.textContent = "";
+      delete result.dataset.state;
+    });
+  </script>
+</body>
+</html>
